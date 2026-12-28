@@ -1,0 +1,13 @@
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: unzip -o race360.zip
+      - run: docker run --rm -v "$PWD/race360:/race360" -w /race360 free60/libxenon:latest bash -lc make
+      - run: cp race360/race360.elf32 xenon.elf
+      - uses: actions/upload-artifact@v4
+        with:
+          name: xenon
+          path: xenon.elf
